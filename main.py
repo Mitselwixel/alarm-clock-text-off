@@ -24,6 +24,12 @@ OUTPUT_PATH = "/output/entry.txt"
 
 
 def main() -> None:
+    # Self-check against the gate before writing: one line, 1-140
+    # characters, ending with a period. A constant that ever drifted
+    # out of shape would fail loudly here instead of scoring invalid.
+    assert 1 <= len(LINE) <= 140, "line outside the 1-140 character gate"
+    assert LINE.endswith("."), "line must end with a period"
+    assert "\n" not in LINE, "line must be a single line"
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE + "\n")
